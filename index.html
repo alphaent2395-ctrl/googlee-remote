@@ -6,128 +6,157 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#17191d">
 <title>Googlee Remote</title>
+
 <style>
 *{box-sizing:border-box}
 :root{
-  --bg:#17191d;--panel:#22252b;--line:#393e47;
-  --text:#f4f5f7;--muted:#a5abb5;--accent:#ed4545;
-  --accent2:#ff6262;--green:#36c98a;
+ --bg:#17191d;--panel:#22252b;--line:#393e47;
+ --text:#f4f5f7;--muted:#a5abb5;--accent:#ed4545;
+ --accent2:#ff6262;--green:#36c98a;
 }
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-header{height:70px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#1d2025}
-.brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:bold}
-.logo{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;background:var(--accent);color:white;font-size:25px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{
+ min-height:70px;padding:12px 5%;display:flex;align-items:center;
+ justify-content:space-between;gap:12px;background:#1d2025;
+ border-bottom:1px solid var(--line);flex-wrap:wrap
+}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:bold}
+.logo{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;background:var(--accent);font-size:25px}
 .brand span{color:var(--accent2)}
-.status{color:var(--muted);font-size:12px}
-main{width:min(100%,850px);margin:28px auto;padding:0 18px}
+.account-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.account-top small{color:var(--muted);font-size:12px}
+main{width:min(100%,850px);margin:28px auto;padding:0 17px}
 .heading{margin-bottom:22px}
-.heading h1{margin:0 0 8px;font-size:29px}
-.heading p{margin:0;color:var(--muted);line-height:1.5}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px;margin-bottom:17px}
-.card-title{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.heading h1{margin:0 0 8px;font-size:28px}
+.heading p,.description{color:var(--muted);line-height:1.6;font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:21px;margin-bottom:17px}
+.card-title{display:flex;align-items:center;gap:12px;margin-bottom:15px}
 .card-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;background:#3a292c;color:var(--accent2);font-size:20px}
 h2{font-size:19px;margin:0}
-.description{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 17px}
 label{display:block;margin:14px 0 8px;font-size:14px;font-weight:bold}
 input{width:100%;padding:14px;border:1px solid #454b55;border-radius:9px;background:#17191d;color:white;font-size:16px;outline:none}
 input:focus{border-color:var(--accent)}
-button{border:0;border-radius:9px;padding:14px 17px;background:var(--accent);color:white;font-size:15px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.55;cursor:not-allowed}
+button{border:0;border-radius:9px;padding:13px 16px;background:var(--accent);color:white;font-size:14px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
 .primary{width:100%;margin-top:13px}
 .secondary{background:#393e47}
-.input-code{text-transform:uppercase;letter-spacing:3px;text-align:center;font-weight:bold}
+.signout{background:#393e47;padding:10px 12px}
+.account-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
 .message{margin-top:13px;padding:12px;border-radius:8px;background:#191c21;color:var(--muted);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
-.device-id{font-size:24px;letter-spacing:2px;color:var(--accent2);font-weight:bold;text-align:center;margin:18px 0;overflow-wrap:anywhere}
-.code-display{font-size:32px;font-weight:bold;letter-spacing:7px;color:var(--accent2);text-align:center;margin:20px 0;overflow-wrap:anywhere}
-.account-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.account-actions button{width:100%}
-.request-item{padding:15px;margin-top:12px;border:1px solid var(--line);border-radius:10px;background:#191c21}
+.code-display{text-align:center;font-size:34px;letter-spacing:7px;font-weight:bold;color:var(--accent2);margin:20px 0}
+.input-code{text-align:center;text-transform:uppercase;letter-spacing:3px;font-weight:bold}
+.request-item{padding:14px;margin-top:12px;border:1px solid var(--line);border-radius:10px;background:#191c21}
 .request-actions{display:flex;gap:10px;margin-top:12px}
 .request-actions button{flex:1}
 .accept{background:#218b60}
 .reject{background:#a93636}
-@media(max-width:600px){
- header{height:65px;padding:0 15px}
- .brand{font-size:19px}
+.hidden{display:none!important}
+@media(max-width:550px){
+ header{padding:12px 15px}
+ .brand{font-size:18px}
  main{margin:22px auto}
- .heading h1{font-size:26px}
- .card{padding:18px}
+ .card{padding:17px}
  .account-actions{grid-template-columns:1fr}
+ .account-top{width:100%;justify-content:flex-end}
 }
 </style>
 </head>
+
 <body>
+
 <header>
-  <div class="brand"><div class="logo">G</div><div>Googlee <span>Remote</span></div></div>
-  <div class="status" id="topStatus">● Not signed in</div>
+ <div class="brand">
+  <div class="logo">G</div>
+  <div>Googlee <span>Remote</span></div>
+ </div>
+
+ <div class="account-top">
+  <small id="topStatus">● Not signed in</small>
+  <small id="topEmail"></small>
+  <button id="signOutBtn" class="signout hidden">Sign Out</button>
+ </div>
 </header>
 
 <main>
-  <div class="heading">
-    <h1>Remote Access</h1>
-    <p>Connect to another device using a secure pairing request.</p>
+ <div class="heading">
+  <h1>Remote Access</h1>
+  <p>Connect to another device using a pairing request.</p>
+ </div>
+
+ <!-- ACCOUNT -->
+ <section class="card" id="accountCard">
+  <div class="card-title">
+   <div class="card-icon">●</div>
+   <h2>Account</h2>
+  </div>
+  <p class="description">Sign in or create your account.</p>
+
+  <div id="accountForm">
+   <label for="email">Email Address</label>
+   <input id="email" type="email" placeholder="Enter your email" autocomplete="email">
+
+   <label for="password">Password</label>
+   <input id="password" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
+
+   <div class="account-actions">
+    <button id="registerBtn">Create Account</button>
+    <button id="loginBtn" class="secondary">Sign In</button>
+   </div>
   </div>
 
-  <!-- ACCOUNT FIRST -->
-  <section class="card">
-    <div class="card-title"><div class="card-icon">●</div><h2>Account</h2></div>
-    <p class="description">Sign in or create an account to use Googlee Remote.</p>
-    <label for="email">Email Address</label>
-    <input id="email" type="email" placeholder="Enter your email" autocomplete="email">
-    <label for="password">Password</label>
-    <input id="password" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
-    <div class="account-actions">
-      <button onclick="registerUser()">Create Account</button>
-      <button class="secondary" onclick="loginUser()">Sign In</button>
-    </div>
-    <div id="authMessage" class="message">Create an account or sign in.</div>
-  </section>
+  <div id="authMessage" class="message">Please sign in to continue.</div>
+ </section>
 
-  <!-- CONNECT -->
-  <section class="card">
-    <div class="card-title"><div class="card-icon">↗</div><h2>Connect to Device</h2></div>
-    <p class="description">Enter the temporary pairing code shown on the other device.</p>
-    <label for="pair">Device Pairing Code</label>
-    <input id="pair" class="input-code" type="text" placeholder="ENTER CODE" maxlength="6" autocomplete="off">
-    <button class="primary" onclick="connectDevice()">Connect Device</button>
-    <div class="message">
-      <strong id="state">Ready to connect</strong>
-      <div id="message">Enter a pairing code to begin.</div>
-    </div>
-  </section>
+ <!-- CONNECT -->
+ <section class="card">
+  <div class="card-title">
+   <div class="card-icon">↗</div>
+   <h2>Connect to Device</h2>
+  </div>
+  <p class="description">Enter the pairing code shown on the other device.</p>
 
-  <!-- SHARE DEVICE -->
-  <section class="card">
-    <div class="card-title"><div class="card-icon">⌁</div><h2>Share Your Device</h2></div>
-    <p class="description">Generate a temporary code so another device can request access.</p>
-    <button class="primary" id="makeCode">Generate Pairing Code</button>
-    <div id="pairCode" class="code-display"></div>
-    <div class="message" id="codeMessage">Your temporary code will appear here. It expires after 10 minutes.</div>
-    <h3 style="font-size:16px;margin-top:24px">Connection Requests</h3>
-    <div id="requestStatus" class="message">Waiting for connection requests...</div>
-    <div id="requestDetails"></div>
-  </section>
+  <label for="pair">Device Pairing Code</label>
+  <input id="pair" class="input-code" maxlength="6" placeholder="ENTER CODE">
 
-  <!-- DEVICE ID -->
-  <section class="card">
-    <div class="card-title"><div class="card-icon">▣</div><h2>Your Device ID</h2></div>
-    <p class="description">Your permanent device identifier.</p>
-    <div id="permanentIdValue" class="device-id"></div>
-    <button class="primary" id="copyPermanentId">Copy Device ID</button>
-  </section>
+  <button id="connectBtn" class="primary">Connect Device</button>
+
+  <div class="message">
+   <strong id="state">Ready to connect</strong>
+   <div id="message">Enter a pairing code to begin.</div>
+  </div>
+ </section>
+
+ <!-- SHARE DEVICE -->
+ <section class="card">
+  <div class="card-title">
+   <div class="card-icon">⌁</div>
+   <h2>Share Your Device</h2>
+  </div>
+  <p class="description">Generate a temporary code so another device can request access.</p>
+
+  <button id="makeCode" class="primary">Generate Pairing Code</button>
+  <div id="pairCode" class="code-display"></div>
+  <div id="codeMessage" class="message">Your code will appear here. It expires after 10 minutes.</div>
+
+  <h3 style="font-size:16px;margin-top:24px">Connection Requests</h3>
+  <div id="requestStatus" class="message">Waiting for connection requests...</div>
+  <div id="requestDetails"></div>
+ </section>
 </main>
 
-<script>
-function connectDevice(){
-  if(window.verifyPairingCode) window.verifyPairingCode();
-  else document.getElementById("message").textContent="Connection is not ready.";
-}
-</script>
-
 <script type="module">
-import {initializeApp,getApp,getApps} from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
-import {getDatabase,ref,set,get,onValue} from "https://www.gstatic.com/firebasejs/13.0.0/firebase-database.js";
+import {initializeApp,getApp,getApps}
+ from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
+
+import {
+ getAuth,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,signOut,
+ onAuthStateChanged,setPersistence,browserLocalPersistence
+} from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
+
+import {
+ getDatabase,ref,set,get,onValue
+} from "https://www.gstatic.com/firebasejs/13.0.0/firebase-database.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyDGrZ8i_j5yYEff0xAofo0qvM3Ck2zuQ0A",
@@ -141,62 +170,128 @@ const firebaseConfig={
 
 const app=getApps().length?getApp():initializeApp(firebaseConfig);
 const auth=getAuth(app);
-const database=getDatabase(app);
+const db=getDatabase(app);
+const $=id=>document.getElementById(id);
 
-const el=id=>document.getElementById(id);
 let requestUnsubscribe=null;
 let sessionUnsubscribe=null;
+let countdownTimer=null;
 
-window.registerUser=async function(){
- const email=el("email").value.trim();
- const password=el("password").value;
+// Save login between visits on this browser
+await setPersistence(auth,browserLocalPersistence);
+
+// Account creation
+$("registerBtn").onclick=async()=>{
+ const email=$("email").value.trim();
+ const password=$("password").value;
  try{
   await createUserWithEmailAndPassword(auth,email,password);
-  el("authMessage").textContent="Account created successfully!";
- }catch(e){el("authMessage").textContent="Error: "+e.message;}
+  $("authMessage").textContent="Account created successfully!";
+ }catch(e){
+  $("authMessage").textContent="Error: "+e.message;
+ }
 };
 
-window.loginUser=async function(){
- const email=el("email").value.trim();
- const password=el("password").value;
+// Sign in
+$("loginBtn").onclick=async()=>{
+ const email=$("email").value.trim();
+ const password=$("password").value;
  try{
   await signInWithEmailAndPassword(auth,email,password);
-  el("authMessage").textContent="Signed in successfully!";
- }catch(e){el("authMessage").textContent="Error: "+e.message;}
-};
-
-function getPermanentDeviceId(){
- const key="googlee_remote_device_id";
- let id=localStorage.getItem(key);
- if(!id){
-  const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  id="GR-";
-  for(let i=0;i<8;i++) id+=chars[Math.floor(Math.random()*chars.length)];
-  localStorage.setItem(key,id);
+  $("authMessage").textContent="Signed in successfully!";
+ }catch(e){
+  $("authMessage").textContent="Error: "+e.message;
  }
- return id;
-}
-const permanentId=getPermanentDeviceId();
-el("permanentIdValue").textContent=permanentId;
-
-el("copyPermanentId").onclick=async function(){
- try{
-  await navigator.clipboard.writeText(permanentId);
-  this.textContent="Copied!";
- }catch(e){prompt("Copy your Device ID:",permanentId);}
 };
 
-// Listen only to this device's current code
+// Sign out
+$("signOutBtn").onclick=async()=>{
+ try{
+  await signOut(auth);
+  $("authMessage").textContent="You have signed out.";
+  $("pairCode").textContent="";
+  $("requestDetails").innerHTML="";
+  $("codeMessage").textContent="Sign in to generate a code.";
+ }catch(e){
+  $("authMessage").textContent="Sign out error: "+e.message;
+ }
+};
+
+// Display account state
+onAuthStateChanged(auth,user=>{
+ if(user){
+  $("topStatus").textContent="● Signed in";
+  $("topEmail").textContent=user.email||"Account";
+  $("signOutBtn").classList.remove("hidden");
+  $("accountForm").classList.add("hidden");
+  $("authMessage").textContent="You are signed in successfully.";
+  listenForRequests();
+  restoreCode();
+ }else{
+  $("topStatus").textContent="● Not signed in";
+  $("topEmail").textContent="";
+  $("signOutBtn").classList.add("hidden");
+  $("accountForm").classList.remove("hidden");
+  if(requestUnsubscribe){requestUnsubscribe();requestUnsubscribe=null;}
+  if(countdownTimer){clearInterval(countdownTimer);countdownTimer=null;}
+ }
+});
+
+// Pairing code countdown
+function showCountdown(code,expiry){
+ if(countdownTimer)clearInterval(countdownTimer);
+
+ function update(){
+  const left=expiry-Date.now();
+  if(left<=0){
+   $("pairCode").textContent=code;
+   $("codeMessage").textContent="Code expired. Generate a new code.";
+   $("makeCode").disabled=false;
+   $("makeCode").textContent="Generate New Pairing Code";
+   clearInterval(countdownTimer);
+   countdownTimer=null;
+   return;
+  }
+  const minutes=Math.floor(left/60000);
+  const seconds=Math.floor((left%60000)/1000);
+  $("codeMessage").textContent=
+   "Your code is active. Time remaining: "+
+   minutes+":"+String(seconds).padStart(2,"0");
+  $("makeCode").textContent="Show Current Pairing Code";
+ }
+ update();
+ countdownTimer=setInterval(update,1000);
+}
+
+async function restoreCode(){
+ const code=localStorage.getItem("googlee_active_code");
+ const expiry=Number(localStorage.getItem("googlee_code_expiry")||0);
+ if(!code||expiry<=Date.now())return;
+
+ try{
+  const snap=await get(ref(db,"pairingCodes/"+code));
+  if(snap.exists()&&snap.val().hostUid===auth.currentUser.uid&&snap.val().expiresAt>Date.now()){
+   $("pairCode").textContent=code;
+   showCountdown(code,snap.val().expiresAt);
+  }
+ }catch(e){
+  $("codeMessage").textContent="Could not restore code: "+e.message;
+ }
+}
+
+// Listen for incoming connection requests
 function listenForRequests(){
  if(requestUnsubscribe){requestUnsubscribe();requestUnsubscribe=null;}
+
  const user=auth.currentUser;
  const code=localStorage.getItem("googlee_active_code");
  if(!user||!code)return;
 
- const requestsRef=ref(database,"pairingCodes/"+code+"/sessions");
+ const requestsRef=ref(db,"pairingCodes/"+code+"/sessions");
+
  requestUnsubscribe=onValue(requestsRef,snapshot=>{
   const sessions=snapshot.val()||{};
-  el("requestDetails").innerHTML="";
+  $("requestDetails").innerHTML="";
   let found=false;
 
   Object.entries(sessions).forEach(([guestUid,session])=>{
@@ -205,87 +300,92 @@ function listenForRequests(){
 
    const item=document.createElement("div");
    item.className="request-item";
+
    const title=document.createElement("strong");
    title.textContent="New connection request";
+
    const info=document.createElement("p");
-   info.textContent="A device is requesting access.";
+   info.textContent="Another device is requesting access.";
+
    const actions=document.createElement("div");
    actions.className="request-actions";
 
    const accept=document.createElement("button");
    accept.className="accept";
    accept.textContent="Accept";
-   accept.onclick=async()=>{
-    accept.disabled=true;
-    try{
-     await set(ref(database,"pairingCodes/"+code+"/sessions/"+guestUid+"/status"),"accepted");
-     el("requestStatus").textContent="Request accepted.";
-     item.remove();
-    }catch(e){
-     accept.disabled=false;
-     el("requestStatus").textContent="Error: "+e.message;
-    }
-   };
 
    const reject=document.createElement("button");
    reject.className="reject";
    reject.textContent="Reject";
+
+   accept.onclick=async()=>{
+    accept.disabled=true;
+    try{
+     await set(ref(db,"pairingCodes/"+code+"/sessions/"+guestUid+"/status"),"accepted");
+     $("requestStatus").textContent="Request accepted.";
+     item.remove();
+    }catch(e){
+     accept.disabled=false;
+     $("requestStatus").textContent="Error: "+e.message;
+    }
+   };
+
    reject.onclick=async()=>{
     reject.disabled=true;
     try{
-     await set(ref(database,"pairingCodes/"+code+"/sessions/"+guestUid+"/status"),"rejected");
-     el("requestStatus").textContent="Request rejected.";
+     await set(ref(db,"pairingCodes/"+code+"/sessions/"+guestUid+"/status"),"rejected");
+     $("requestStatus").textContent="Request rejected.";
      item.remove();
     }catch(e){
      reject.disabled=false;
-     el("requestStatus").textContent="Error: "+e.message;
+     $("requestStatus").textContent="Error: "+e.message;
     }
    };
 
    actions.append(accept,reject);
    item.append(title,info,actions);
-   el("requestDetails").appendChild(item);
+   $("requestDetails").appendChild(item);
   });
 
-  if(!found)el("requestStatus").textContent="No pending requests.";
+  if(!found)$("requestStatus").textContent="No pending requests.";
  },error=>{
-  el("requestStatus").textContent="Listener error: "+error.message;
+  $("requestStatus").textContent="Listener error: "+error.message;
  });
 }
 
-// Keep the same code until it expires
-el("makeCode").onclick=async function(){
+// Generate code, or show existing active code
+$("makeCode").onclick=async()=>{
  const user=auth.currentUser;
  if(!user){
-  el("codeMessage").textContent="Please sign in first.";
+  $("codeMessage").textContent="Please sign in first.";
   return;
  }
 
- const button=this;
+ const button=$("makeCode");
  button.disabled=true;
- const now=Date.now();
- let code=localStorage.getItem("googlee_active_code");
- let expiry=Number(localStorage.getItem("googlee_code_expiry")||0);
 
  try{
-  if(code&&expiry>now){
-   const existing=await get(ref(database,"pairingCodes/"+code));
-   if(existing.exists()&&existing.val().hostUid===user.uid&&existing.val().expiresAt>now){
-    expiry=existing.val().expiresAt;
-    el("pairCode").textContent=code;
-    el("codeMessage").textContent="Your existing code is still active. It expires in "+Math.ceil((expiry-now)/60000)+" minute(s).";
+  let code=localStorage.getItem("googlee_active_code");
+  let expiry=Number(localStorage.getItem("googlee_code_expiry")||0);
+
+  if(code&&expiry>Date.now()){
+   const old=await get(ref(db,"pairingCodes/"+code));
+   if(old.exists()&&old.val().hostUid===user.uid&&old.val().expiresAt>Date.now()){
+    expiry=old.val().expiresAt;
+    $("pairCode").textContent=code;
+    showCountdown(code,expiry);
     listenForRequests();
     return;
    }
   }
 
-  // Expired or missing: create a new code
   const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   code="";
   for(let i=0;i<6;i++)code+=chars[Math.floor(Math.random()*chars.length)];
+
   expiry=Date.now()+10*60*1000;
 
-  await set(ref(database,"pairingCodes/"+code),{
+  await set(ref(db,"pairingCodes/"+code),{
    hostUid:user.uid,
    createdAt:Date.now(),
    expiresAt:expiry
@@ -293,100 +393,92 @@ el("makeCode").onclick=async function(){
 
   localStorage.setItem("googlee_active_code",code);
   localStorage.setItem("googlee_code_expiry",String(expiry));
-  el("pairCode").textContent=code;
-  el("codeMessage").textContent="New code created. It expires in 10 minutes.";
+
+  $("pairCode").textContent=code;
+  showCountdown(code,expiry);
+  $("requestStatus").textContent="Waiting for connection requests...";
   listenForRequests();
 
  }catch(e){
-  el("codeMessage").textContent="Firebase error: "+e.message;
+  $("codeMessage").textContent="Firebase error: "+e.message;
  }finally{
   button.disabled=false;
  }
 };
 
-// Update sign-in status and restore active code display
-onAuthStateChanged(auth,user=>{
- el("topStatus").textContent=user?"● Signed in":"● Not signed in";
- if(user){
-  const code=localStorage.getItem("googlee_active_code");
-  const expiry=Number(localStorage.getItem("googlee_code_expiry")||0);
-  if(code&&expiry>Date.now()){
-   el("pairCode").textContent=code;
-   el("codeMessage").textContent="Your code is active. It expires in "+Math.ceil((expiry-Date.now())/60000)+" minute(s).";
-  }
-  listenForRequests();
- }else{
-  if(requestUnsubscribe){requestUnsubscribe();requestUnsubscribe=null;}
- }
-});
+// Connect to another device
+$("connectBtn").onclick=async()=>{
+ const code=$("pair").value.trim().toUpperCase();
+ const user=auth.currentUser;
 
-// Send pairing request and listen for response in real time
-window.verifyPairingCode=async function(){
- const code=el("pair").value.trim().toUpperCase();
- if(!auth.currentUser){
-  el("state").textContent="Sign in required";
-  el("message").textContent="Please sign in first.";
+ if(!user){
+  $("state").textContent="Sign in required";
+  $("message").textContent="Please sign in first.";
   return;
  }
  if(!code){
-  el("message").textContent="Enter a pairing code.";
+  $("message").textContent="Enter a pairing code.";
   return;
  }
 
  try{
-  const codeSnapshot=await get(ref(database,"pairingCodes/"+code));
-  if(!codeSnapshot.exists()){
-   el("state").textContent="Invalid code";
-   el("message").textContent="Pairing code not found.";
+  const snap=await get(ref(db,"pairingCodes/"+code));
+  if(!snap.exists()){
+   $("state").textContent="Invalid code";
+   $("message").textContent="Pairing code not found.";
    return;
   }
 
-  const data=codeSnapshot.val();
+  const data=snap.val();
+
   if(Date.now()>data.expiresAt){
-   el("state").textContent="Code expired";
-   el("message").textContent="Please ask the other device to generate a new code.";
+   $("state").textContent="Code expired";
+   $("message").textContent="Ask the other device for a new code.";
    return;
   }
-  if(data.hostUid===auth.currentUser.uid){
-   el("state").textContent="Same device";
-   el("message").textContent="Use another account/device to connect.";
+
+  if(data.hostUid===user.uid){
+   $("state").textContent="Same account";
+   $("message").textContent="Use another account/device.";
    return;
   }
 
   if(sessionUnsubscribe){sessionUnsubscribe();sessionUnsubscribe=null;}
 
-  const sessionRef=ref(database,"pairingCodes/"+code+"/sessions/"+auth.currentUser.uid);
+  const sessionRef=ref(db,"pairingCodes/"+code+"/sessions/"+user.uid);
+
   await set(sessionRef,{
    hostUid:data.hostUid,
-   guestUid:auth.currentUser.uid,
+   guestUid:user.uid,
    createdAt:Date.now(),
    status:"requesting"
   });
 
-  el("state").textContent="Request sent";
-  el("message").textContent="Waiting for the other device to accept...";
+  $("state").textContent="Request sent";
+  $("message").textContent="Waiting for the other device to accept...";
 
-  sessionUnsubscribe=onValue(sessionRef,snap=>{
-   const session=snap.val();
+  sessionUnsubscribe=onValue(sessionRef,sessionSnap=>{
+   const session=sessionSnap.val();
    if(!session)return;
+
    if(session.status==="accepted"){
-    el("state").textContent="Request accepted";
-    el("message").textContent="The other device accepted your request. Screen sharing is not active yet.";
+    $("state").textContent="Request accepted";
+    $("message").textContent="Permission accepted. Actual screen sharing is not active yet.";
    }else if(session.status==="rejected"){
-    el("state").textContent="Request rejected";
-    el("message").textContent="The other device declined the request.";
+    $("state").textContent="Request rejected";
+    $("message").textContent="The other device declined your request.";
    }else{
-    el("state").textContent="Waiting for approval";
-    el("message").textContent="Please wait for the other device to respond.";
+    $("state").textContent="Waiting for approval";
+    $("message").textContent="Please wait for the other device.";
    }
   },error=>{
-   el("state").textContent="Connection error";
-   el("message").textContent=error.message;
+   $("state").textContent="Connection error";
+   $("message").textContent=error.message;
   });
 
  }catch(e){
-  el("state").textContent="Connection error";
-  el("message").textContent="Firebase error: "+e.message;
+  $("state").textContent="Connection error";
+  $("message").textContent="Firebase error: "+e.message;
  }
 };
 
